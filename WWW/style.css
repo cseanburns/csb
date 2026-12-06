@@ -24,13 +24,6 @@ h2 {
 	padding-bottom: 0.2rem;
 }
 
-#toc {
-  height: 400px;
-	max-width: 80ch;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
 #posts > h2 {
 	border-bottom: none;
 }
