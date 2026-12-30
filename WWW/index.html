@@ -51,6 +51,7 @@ If interested, read more about this script at <a href="WWW/automation.html">Site
 <section id="toc">
 <h2>Table of Contents</h2>
 <ol reversed>
+<li><a href="WWW/index.html#print-flags">Print Flags</a></li>
 <li><a href="WWW/index.html#on-this-break">On This Break</a></li>
 <li><a href="WWW/index.html#wordstar">WordStar</a></li>
 <li><a href="WWW/index.html#an-average-grade">An Average Grade</a></li>
@@ -493,6 +494,44 @@ If interested, read more about this script at <a href="WWW/automation.html">Site
 
 <section id="posts">
 <h2>Posts</h2>
+<article id="20261230075057">
+<h2 id="print-flags">Print Flags</h2>
+<h3 id="December-30-2026-50"><time datetime="2026-12-30">December 30, 2026</time></h3>
+<p>I was watching <a href="https://clp.bbcrewind.co.uk/8c4428aedae7ef232c02737f5b5b241f">The Computer Programme</a>, a BBC show from the early 1980s used to introduce people to computers. The show often demonstrates various BASIC scripts that display colors and other graphics. BASIC was fun to use in part because of its ability to do this kind of work.</p>
+<p>To get back into the delight of programming, I thought I'd do some graphics in Bash. So, here's a Bash script that repeatedly prints the colors of the pride and trans flags.</p>
+<pre><code>#!/usr/bin/env bash
+
+command clear -x
+
+print_flags() {
+
+    # pride flag
+    local red       ; red=&quot;$(tput setab 196)&quot;
+    local orange    ; orange=&quot;$(tput setab 208)&quot;
+    local yellow    ; yellow=&quot;$(tput setab 226)&quot;
+    local green     ; green=&quot;$(tput setab 46)&quot;
+    local blue      ; blue=&quot;$(tput setab 20)&quot;
+    local magenta   ; magenta=&quot;$(tput setab 129)&quot;
+    local pride     ; pride=(&quot;$red&quot; &quot;$orange&quot; &quot;$yellow&quot; &quot;$green&quot; &quot;$blue&quot; &quot;$magenta&quot;) 
+
+    # trans flag
+    local lightblue ; lightblue=&quot;$(tput setab 39)&quot;
+    local pink      ; pink=&quot;$(tput setab 213)&quot;
+    local white     ; white=&quot;$(tput setab 231)&quot;
+    local trans     ; trans=(&quot;$lightblue&quot; &quot;$pink&quot; &quot;$white&quot; &quot;$pink&quot; &quot;$lightblue&quot;)
+
+    local en        ; end=$(tput sgr0)
+
+    i=1
+    while [ &quot;$i&quot; -ne 0 ] ; do
+        printf &#39;%s     &#39; &quot;${pride[@]}&quot;  ; printf &#39;%s\t\t&#39; &quot;${end}&quot;  ; sleep 0.5
+        printf &#39;%s      &#39; &quot;${trans[@]}&quot; ; printf &#39;%s\t\t&#39; &quot;${end}&quot;  ; sleep 0.5
+        ((i++))
+    done
+}
+
+print_flags</code></pre>
+</article>
 <article id="20261229080438">
 <h2 id="on-this-break">On This Break</h2>
 <h3 id="December-29-2026-04"><time datetime="2026-12-29">December 29, 2026</time></h3>
